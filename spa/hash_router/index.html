@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routing - Hash Based</title>
+</head>
+<body>
+    <nav>
+        <a href="#home">Beranda</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+    </nav>
+
+    <div id="app"></div>
+
+    <script>
+        const routes = {
+            "#home": "<h2>Halaman Beranda</h2>",
+            "#about": "<h2>Halaman Tentang</h2>",
+            "#contact": "<h2>Halaman Kontak</h2>"
+        };
+
+        function hashRouter() {
+            const hash = window.location.hash || "#home";
+            document.getElementById("app").innerHTML =
+            routes[hash] || "<h2>404 - Halaman Tidak Ditemukan</h2>";
+        }
+
+        window.addEventListener("hashchange", hashRouter);
+        window.addEventListener("load", hashRouter);
+    </script>
+
+</body>
+</html>

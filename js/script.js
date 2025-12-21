@@ -26,7 +26,7 @@ btnLogin.addEventListener("click",async () => {
     const password = document.getElementById("password").value;
 
     if (!username || !password) {
-        alert("Usernaem dan Password wajib diisi.");
+        alert("Username dan Password wajib diisi.");
         return;
     }
 
@@ -34,7 +34,7 @@ btnLogin.addEventListener("click",async () => {
         const response = await fetch("https://dummyjson.com/auth/login", {
             method: "POST",
             headers: { "Content-Type": "application/json"},
-            body: JSON.stringify({ username: username, password: password})
+            body: JSON.stringify({ username: username,password:password })
         });
 
         if (!response.ok) {

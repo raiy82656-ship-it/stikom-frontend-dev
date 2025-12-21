@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routing - History API</title>
+</head>
+<body>
+    <nav>
+        <a href="/" data-link>Beranda</a>
+        <a href="/about" data-link>Tentang</a>
+        <a href="/contact" data-link>Kontak</a>
+    </nav>
+
+    <div id="app"></div>
+
+    <script>
+        const BASE_PATH = "";
+
+        const routes = {
+            "/": "<h2>Halaman Beranda</h2>",
+            "/about": "<h2>Halaman Tentang</h2>",
+            "/contact": "<h2>Halaman Kontak</h2>"
+        };
+
+        function render(path) {
+            const cleanPath = path.replace(BASE_PATH, "") || "/";
+            document.getElementById("app").innerHTML =
+                routes[cleanPath] || "<h2>404 - Tidak Ditemukan</h2>";
+        }
+
+        function navigate(path) {
+            const fullPath = BASE_PATH + path;
+            history.pushState({}, "", fullPath);
+            render(fullPath);
+        }
+
+        document.addEventListener("click", (e) => {
+            const link = e.target.closest("a[data-link]");
+            if (link) {
+                e.preventDefault();
+                const path = link.getAttribute("href");
+                navigate(path);
+            }
+        });
+
+        window.addEventListener("popstate", () => render(location.pathname));
+
+        window.addEventListener("load", () => render(location.pathname));
+    </script>
+</body>
+</html>

@@ -7,9 +7,9 @@
 </head>
 <body>
     <nav>
-        <a href="index.html">Kembali</a>
+        <a href="index.html">Beranda</a>
     </nav>
-    <h2>Table</h2>
+    <h2>Table Mahasiswa</h2>
     <table border="1" cellpadding="20" cellspacing="0" width="50%">
         <thead>
             <tr>
@@ -35,27 +35,33 @@
                 <td>Bali</td>
             </tr>
         </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2">Total Mahasiswa:</td>
+                <td>3</td>
+            </tr>
+        </tfoot>
     </table>
 
     <h2>
         Form Pendaftaran
     </h2>
     <form action="http://localhost/stikom-frontend-dev/table_and_form.html" method="post">
-        <label for="name">Nama</label>
-        <input type="text" name="name" id="name" placeholder="Masukkan nama"><br>
+        <label for="nama">Nama</label>
+        <input type="text" name="nama" id="namaku" placeholder="Masukkan Nama"><br>
         <label for="alamat">Alamat</label>
-        <input type="text" name="alamat" id="alamat" placeholder="Masukkan alamat"><br>
-        <label for="jeniskelamin">Jenis Kelamin</label><br>
-        <input type="radio" name="jeniskelamin" id="lakilaki"><label for="lakilaki">Laki - laki</label><br>
-        <input type="radio" name="jeniskelamin" id="perempuan"><label for="perempuan">Perempuan</label><br>
+        <input type="text" name="alamat" id="alamatku" placeholder="Masukkan Alamat"><br>
+        <label for="gender">Jenis Kelamin</label><br>
+        <input type="radio" name="gender" id="lakilaki"><label for="lakilaki">Laki - laki</label><br>
+        <input type="radio" name="gender" id="perempuan"><label for="perempuan">Perempuan</label><br>
         <label for="status">Status</label><br>
         <input type="radio" name="status" id="lajang"><label for="lajang">Lajang</label><br>
         <input type="radio" name="status" id="kawin"><label for="kawin">Kawin</label><br>
         <label for="pekerjaan">Pekerjaan</label><br>
-        <select name="pekerjaan" id="pekerjaan">
+        <select name="pekerjaan" id="pekerjaanku">
             <option value="1">Programmer Frontend</option>
             <option value="2">Programmer Backend</option>
-        </select>
+        </select><br><br>
     <input type="submit" value="Kirim">
     </form>
 
@@ -63,7 +69,7 @@
         Form Pencarian
     </h2>
     <form action="http://localhost/stikom-frontend-dev/table_and_form.html" method="get">
-        <label>Keyword</label>
+        <label for="katakunci">Keyword</label>
         <input type="text" name="katakunci">
         <button type="submit">Cari</button>
     </form>
